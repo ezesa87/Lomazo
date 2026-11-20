@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151915">
+  <title>Lomazo · Diario de bienestar</title>
+  <link rel="icon" type="image/svg+xml" href="/lomazo-icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell header-inner">
+    <div class="brand"><img class="brand-mark" src="/lomazo-icon.svg" alt="" width="32" height="32"> Lomazo</div>
+    <div class="header-controls">
+      <div class="language-switch" role="group" aria-label="Idioma" data-locale-label="Idioma">
+        <button type="button" data-language="es" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button id="logout" class="quiet" data-locale hidden>Cerrar sesión</button>
+    </div>
+  </div></header>
+  <main>
+    <p id="notice" class="shell" role="status" hidden></p>
+    <section id="auth" class="auth shell" hidden>
+      <div class="intro">
+        <p class="eyebrow" data-locale>DIARIO DE BIENESTAR</p>
+        <h1><span class="auth-title-line" data-locale>Tu progreso.</span><br><span class="auth-title-line" data-locale>A tu ritmo.</span></h1>
+        <p data-locale>Registra tus entrenamientos, tus comidas y cómo cambia tu peso con el tiempo.</p>
+      </div>
+      <form id="auth-form" class="card">
+        <h2 id="auth-title">Iniciar sesión</h2>
+        <label><span data-locale>Correo electrónico</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label><span data-locale>Contraseña</span><input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+        <button class="primary" id="auth-submit">Entrar</button>
+        <button class="quiet" type="button" id="auth-toggle">Crear una cuenta</button>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="intro dashboard-intro">
+        <div class="shell dashboard-intro-copy">
+          <p id="dashboard-greeting" class="dashboard-greeting"></p>
+          <h1><span class="auth-title-line" data-locale>Tu progreso.</span> <span data-locale>A tu ritmo.</span></h1>
+          <p class="dashboard-description" data-locale>Registra tus entrenamientos, tus comidas y cómo cambia tu peso con el tiempo.</p>
+        </div>
+      </div>
+      <nav class="tabs shell" aria-label="Secciones del diario" data-locale-label="Secciones del diario">
+        <button data-kind="training" aria-pressed="true" data-locale>Entrenamiento</button>
+        <button data-kind="weight" aria-pressed="false" data-locale>Peso</button>
+        <button data-kind="food" aria-pressed="false" data-locale>Comidas</button>
+      </nav>
+      <section id="weekly-routine" class="card shell" aria-labelledby="routine-title" hidden>
+        <h3 id="routine-title" data-locale>Mi rutina semanal</h3>
+        <p id="routine-status" class="hint"></p>
+        <div id="routine-days" class="routine-days" aria-label="Editar rutina por día" data-locale-label="Editar rutina por día"></div>
+      </section>
+        <section id="records" class="card shell journal-panel" aria-labelledby="records-title">
+          <div class="records-header">
+            <div class="records-heading">
+              <h3 id="records-title" tabindex="-1"></h3>
+              <p id="journal-status" class="hint" role="status" hidden></p>
+            </div>
+            <div id="journal-controls">
+              <details id="journal-date-picker">
+                <summary data-locale>Ir a fecha</summary>
+                <div id="journal-calendar" class="card">
+                  <label><span data-locale>Fecha del diario</span><input id="day" type="date" required></label>
+                </div>
+              </details>
+              <button id="edit-training" class="primary" type="button" data-locale>Editar</button>
+              <button id="add-entry" class="primary" type="button" hidden></button>
+              <p id="save-toast" role="status" aria-atomic="true"></p>
+            </div>
+          </div>
+          <div id="records-content" class="journal-content">
+            <ol id="entries" class="records"></ol>
+            <div id="summary"></div>
+          </div>
+        </section>
+    </section>
+  </main>
+  <dialog id="entry-dialog" class="journal-dialog" aria-labelledby="form-title">
+    <form id="entry-form">
+      <div class="routine-dialog-header">
+        <h2 id="form-title"></h2>
+        <button id="entry-close" class="quiet dialog-close" type="button" aria-label="Cerrar editor" data-locale-label="Cerrar editor">×</button>
+      </div>
+      <div id="fields"></div>
+      <div class="actions">
+        <button class="primary" id="save" data-locale>Guardar</button>
+        <button class="quiet" type="button" id="cancel" data-locale>Cancelar</button>
+      </div>
+      <p id="form-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+  <dialog id="routine-dialog" class="journal-dialog" aria-labelledby="routine-dialog-title">
+    <form id="routine-form">
+      <div class="routine-dialog-header">
+        <h2 id="routine-dialog-title"></h2>
+        <button id="routine-close" class="quiet dialog-close" type="button" aria-label="Cerrar editor" data-locale-label="Cerrar editor">×</button>
+      </div>
+      <p id="routine-dialog-help" class="hint"></p>
+      <div id="routine-exercises"></div>
+      <button id="routine-add" class="quiet" type="button" data-locale>＋ Agregar ejercicio</button>
+      <div class="actions">
+        <button id="routine-save" class="primary" data-locale>Guardar</button>
+        <button id="routine-cancel" class="quiet" type="button" data-locale>Cancelar</button>
+      </div>
+      <p id="routine-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+  <dialog id="silhouette-dialog" class="journal-dialog" aria-labelledby="silhouette-title">
+    <form id="silhouette-form">
+      <div class="routine-dialog-header">
+        <h2 id="silhouette-title" data-locale>Elegir silueta</h2>
+        <button id="silhouette-close" class="quiet dialog-close" type="button" aria-label="Cerrar selector" data-locale-label="Cerrar selector">×</button>
+      </div>
+      <fieldset class="silhouette-options">
+        <legend class="sr-only" data-locale>Apariencia de la silueta</legend>
+        <div id="silhouette-options"></div>
+      </fieldset>
+      <label class="silhouette-evolution"><input id="silhouette-evolution" type="checkbox"><span data-locale>Evolución visual</span></label>
+      <p class="hint" data-locale>La figura puede cambiar a partir de varios registros de peso. Es una representación simbólica y puedes ajustarla cuando quieras.</p>
+      <div class="actions">
+        <button class="primary" id="silhouette-save" data-locale>Guardar</button>
+        <button class="quiet" id="silhouette-cancel" type="button" data-locale>Cancelar</button>
+      </div>
+      <p id="silhouette-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+  <template id="training">
+    <label><span data-locale>Ejercicio</span><input name="exercise" placeholder="Ej. Sentadilla" data-locale-placeholder="Ej. Sentadilla" required maxlength="100"></label>
+    <div class="sets"></div>
+    <button type="button" class="quiet add-set" data-locale>＋ Agregar serie</button>
+  </template>
+  <template id="body-map">
+    <svg viewBox="188 0 524 1024" aria-hidden="true">
+      <image class="body-render" href="/lomazo-anatomia.png" x="0" y="0" width="1536" height="1024"/>
+      <g class="body-zones">
+        <path data-zone="shoulders" d="M368 184Q327 180 314 231L311 259Q348 271 368 213ZM532 184Q573 180 586 231L589 259Q552 271 532 213Z"/>
+        <path data-zone="arms" d="M313 258Q325 273 348 261L310 349Q281 413 240 478L220 475Q244 407 259 362L285 323ZM587 258Q575 273 552 261L590 349Q619 413 660 478L680 475Q656 407 641 362L615 323Z"/>
+        <path class="anterior" data-zone="chest" d="M374 184Q416 178 450 196Q484 178 526 184L539 227 531 261Q492 286 450 267Q408 286 369 261L361 227Z"/>
+        <path class="anterior" data-zone="core" d="M377 278Q412 294 450 280Q488 294 523 278L514 353 527 413Q490 446 450 471Q410 446 373 413L386 353Z"/>
+        <path class="posterior" data-zone="back" d="M371 184L414 167 450 197 486 167 529 184 543 248 518 339 522 420Q450 455 378 420L382 339 357 248Z"/>
+        <path class="posterior" data-zone="glutes" d="M378 423Q450 447 522 423Q546 469 548 514Q511 550 450 511Q389 550 352 514Q354 469 378 423Z"/>
+        <path data-zone="legs" d="M354 516Q389 553 445 514Q447 566 427 613L409 683Q385 717 357 682Q334 604 354 516ZM546 516Q511 553 455 514Q453 566 473 613L491 683Q515 717 543 682Q566 604 546 516Z"/>
+        <path data-zone="calves" d="M358 710Q383 728 407 711Q419 772 399 823L375 913 351 915 347 850Q326 767 358 710ZM542 710Q517 728 493 711Q481 772 501 823L525 913 549 915 553 850Q574 767 542 710Z"/>
+      </g>
+    </svg>
+  </template>
+  <template id="salmon-illustration">
+    <svg viewBox="0 0 96 96" aria-hidden="true">
+      <ellipse cx="49" cy="76" rx="35" ry="7" fill="#592d24" opacity=".15"/>
+      <path d="M15 52 47 23c5-5 11-6 17-4l20 8c6 3 8 9 4 14L62 76c-3 4-9 5-15 3L19 68c-7-3-9-10-4-16z" fill="#a83c30"/>
+      <path d="M15 48 47 19c5-5 11-6 17-4l20 8c6 3 8 9 4 14L62 70c-3 4-9 5-15 3L19 62c-7-3-9-8-4-14z" fill="#ef785f" stroke="#b74739" stroke-width="2"/>
+      <path d="M23 44c7 2 10 8 17 11l22 13M34 34c7 2 11 8 18 12l19 11M45 24c7 2 11 8 18 12l17 10M58 18c6 3 11 9 17 12l12 6" fill="none" stroke="#ffd1bb" stroke-width="3.3" stroke-linecap="round"/>
+    </svg>
+  </template>
+  <template id="food">
+    <label><span data-locale>Alimento</span><input name="food" list="catalog" placeholder="Ej. Plátano" data-locale-placeholder="Ej. Plátano" required maxlength="100"></label>
+    <datalist id="catalog"></datalist>
+    <div class="two">
+      <label><span data-locale>Cantidad (g)</span><input name="grams" type="number" inputmode="decimal" min="0.1" max="10000" step="0.1" required></label>
+      <label><span data-locale>Calorías (kcal)</span><input name="calories" type="number" inputmode="decimal" min="0" max="30000" step="any"></label>
+    </div>
+    <p class="hint" id="estimate" aria-live="polite">Elige un alimento del catálogo o indica las calorías si las conoces.</p>
+  </template>
+  <template id="weight">
+    <label><span data-locale>Peso corporal (kg)</span><input name="kg" type="number" inputmode="decimal" min="1" max="700" step="0.01" placeholder="Ej. 72,5" data-locale-placeholder="Ej. 72,5" required></label>
+  </template>
+</body>
+</html>

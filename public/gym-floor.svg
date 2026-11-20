@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="8" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="stud-side" x2="0.25" y2="1">
+      <stop stop-color="#565858"/>
+      <stop offset=".35" stop-color="#343636"/>
+      <stop offset=".85" stop-color="#171818"/>
+      <stop offset="1" stop-color="#393a3a"/>
+    </linearGradient>
+    <linearGradient id="stud-top" x2="0" y2="1">
+      <stop stop-color="#464848"/>
+      <stop offset="1" stop-color="#313232"/>
+    </linearGradient>
+    <g id="stud" transform="rotate(-32)">
+      <ellipse cy="1.2" rx="5" ry="3.25" fill="#141515" opacity=".8"/>
+      <ellipse rx="4.8" ry="3.15" fill="url(#stud-side)"/>
+      <ellipse cy="-.4" rx="3.65" ry="2" fill="url(#stud-top)"/>
+      <path d="M-3 -.95Q-.4-2.6 2.75-1.2" fill="none" stroke="#696b6b" stroke-opacity=".55" stroke-width=".65" stroke-linecap="round"/>
+    </g>
+    <pattern id="tread" width="20" height="24" patternUnits="userSpaceOnUse">
+      <use href="#stud" x="5" y="6"/>
+      <use href="#stud" x="15" y="18"/>
+    </pattern>
+    <path id="edge" d="M0 0H30V8Q30 10 32 10H52Q54 10 54 8V0H90V-8Q90-10 92-10H112Q114-10 114-8V0H150V8Q150 10 152 10H172Q174 10 174 8V0H210V-8Q210-10 212-10H232Q234-10 234-8V0H240"/>
+    <g id="seam" fill="none" stroke-linejoin="round">
+      <use href="#edge" stroke="#404141" stroke-width="4"/>
+      <use href="#edge" stroke="#0c0d0d" stroke-width="2.1"/>
+    </g>
+  </defs>
+  <rect width="240" height="240" fill="#202121"/>
+  <rect width="240" height="240" fill="url(#tread)"/>
+  <rect width="240" height="240" filter="url(#grain)" opacity=".17"/>
+  <use href="#seam"/>
+  <use href="#seam" y="240"/>
+  <use href="#seam" transform="rotate(90)"/>
+  <use href="#seam" transform="translate(240 0) rotate(90)"/>
+</svg>
