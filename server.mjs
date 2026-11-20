@@ -10,6 +10,7 @@ const assets = new Map([
   ['/gym-floor.svg', ['gym-floor.svg', 'image/svg+xml']],
   ['/dumbbell-cursor.svg', ['dumbbell-cursor.svg', 'image/svg+xml']],
   ['/lomazo-icon.svg', ['lomazo-icon.svg', 'image/svg+xml']],
+  ['/lomazo-compartir.png', ['lomazo-compartir.png', 'image/png']],
   ['/lomazo-anatomia.png', ['lomazo-anatomia.png', 'image/png']],
   ['/lomazo-anatomia-femenina.png', ['lomazo-anatomia-femenina.png', 'image/png']],
   ...['biceps', 'dominada', 'flexion', 'puente', 'sentadilla'].map(name => {
