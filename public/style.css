@@ -338,3 +338,7 @@ input { background: #f8faf6; color: inherit; border: 1px solid #aeb8ab; border-r
 .demo-button { background: var(--dark); color: var(--lime); border-color: var(--dark); font-weight: 750; }
 .demo-button:hover { filter: brightness(1.15); }
 .demo-note { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: rgba(213, 246, 117, .14); border: 1px solid rgba(213, 246, 117, .45); color: var(--lime); font-size: .9rem; line-height: 1.4; }
+
+/* Vista dentro de otra página (iframe): sin barra de scroll, como en un celular. */
+html.is-embedded, html.is-embedded body { scrollbar-width: none; }
+html.is-embedded::-webkit-scrollbar, html.is-embedded body::-webkit-scrollbar { display: none; }

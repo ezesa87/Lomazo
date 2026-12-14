@@ -2,6 +2,9 @@
 // Imita las partes de Supabase que usa app.js y guarda todo solo en este navegador.
 // Se activa con el botón "Probar la demo sin cuenta" o abriendo la app con ?demo=1.
 (() => {
+  // Dentro de otra página (por ejemplo, el caso en la web de Eze) la app se ve como en un celular: sin barra de scroll.
+  try { if (window.self !== window.top) document.documentElement.classList.add('is-embedded'); } catch { document.documentElement.classList.add('is-embedded'); }
+
   const FLAG = 'lomazo-demo';
   const DATA = 'lomazo-demo-data-v1';
   const params = new URLSearchParams(location.search);
