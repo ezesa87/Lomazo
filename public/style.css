@@ -333,3 +333,8 @@ input { background: #f8faf6; color: inherit; border: 1px solid #aeb8ab; border-r
   .auth { grid-template-columns: 1fr; }
   main { padding-top: 1rem; }
 }
+
+/* Modo demo */
+.demo-button { background: var(--dark); color: var(--lime); border-color: var(--dark); font-weight: 750; }
+.demo-button:hover { filter: brightness(1.15); }
+.demo-note { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: rgba(213, 246, 117, .14); border: 1px solid rgba(213, 246, 117, .45); color: var(--lime); font-size: .9rem; line-height: 1.4; }

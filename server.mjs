@@ -6,6 +6,7 @@ const port = Number(process.env.PORT || 3000);
 const assets = new Map([
   ['/', ['index.html', 'text/html']],
   ['/app.js', ['app.js', 'text/javascript']],
+  ['/demo.js', ['demo.js', 'text/javascript']],
   ['/style.css', ['style.css', 'text/css']],
   ['/gym-floor.svg', ['gym-floor.svg', 'image/svg+xml']],
   ['/dumbbell-cursor.svg', ['dumbbell-cursor.svg', 'image/svg+xml']],

@@ -19,6 +19,7 @@
   <link rel="icon" type="image/svg+xml" href="/lomazo-icon.svg">
   <link rel="stylesheet" href="/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="/demo.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -46,12 +47,14 @@
         <label><span data-locale>Contraseña</span><input name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
         <button class="primary" id="auth-submit">Entrar</button>
         <button class="quiet" type="button" id="auth-toggle">Crear una cuenta</button>
+        <button class="demo-button" type="button" id="auth-demo" data-locale>Probar la demo sin cuenta</button>
       </form>
     </section>
 
     <section id="dashboard" hidden>
       <div class="intro dashboard-intro">
         <div class="shell dashboard-intro-copy">
+          <p id="demo-note" class="demo-note" data-locale hidden>Estás en la demo: los datos son de ejemplo y se guardan solo en este navegador. Puedes agregar, editar y probar todo.</p>
           <p id="dashboard-greeting" class="dashboard-greeting"></p>
           <h1><span class="auth-title-line" data-locale>Tu progreso.</span> <span data-locale>A tu ritmo.</span></h1>
           <p class="dashboard-description" data-locale>Registra tus entrenamientos, tus comidas y cómo cambia tu peso con el tiempo.</p>

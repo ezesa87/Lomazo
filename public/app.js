@@ -6,6 +6,9 @@ const fields = $('#fields');
 const dateInput = $('#day');
 const datePicker = $('#journal-date-picker');
 const english = {
+  "Probar la demo sin cuenta": "Try the demo without an account",
+  "Estás en la demo: los datos son de ejemplo y se guardan solo en este navegador. Puedes agregar, editar y probar todo.": "You're in the demo: the data is just an example and is saved only in this browser. Feel free to add, edit and try everything.",
+  "Salir de la demo": "Exit the demo",
   "Elegir silueta": "Choose silhouette",
   "Cerrar selector": "Close silhouette picker",
   "Apariencia de la silueta": "Silhouette appearance",
@@ -312,7 +315,8 @@ let routineState = 'loading';
 let routineDraft = null;
 let routineBusy = false;
 const tables = { training: 'lomazo_training', food: 'lomazo_food', weight: 'lomazo_weight' };
-const client = window.supabase?.createClient(
+const demoMode = window.lomazoDemo?.active === true;
+const client = demoMode ? window.lomazoDemo.createClient() : window.supabase?.createClient(
   'https://agasofnybnxwtaizuvxe.supabase.co',
   'sb_publishable_n3jCscTAzNLN6CmX4IAUFQ_Q8Lur_V6'
 );
@@ -505,6 +509,12 @@ $('#auth-form').addEventListener('submit', async event => {
     button.disabled = false;
   }
 });
+$('#auth-demo').addEventListener('click', () => window.lomazoDemo?.start());
+if (demoMode) {
+  $('#demo-note').hidden = false;
+  $('#logout').dataset.locale = 'Salir de la demo';
+  $('#logout').textContent = t('Salir de la demo');
+}
 $('#logout').addEventListener('click', async () => {
   try {
     const { error } = await client.auth.signOut({ scope: 'local' });
